@@ -10,9 +10,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: VOIXS-android
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,6 +37,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VOIXS-0.1.2-alpha
-          path: VOIXS-android/out/VOIXS-0.1.2-alpha.apk
+          path: out/VOIXS-0.1.2-alpha.apk
           retention-days: 30
           if-no-files-found: error
