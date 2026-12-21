@@ -14,6 +14,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract ZIP project
+        run: unzip -o .github/workflows/VOIXS-android-0.1.2-alpha.zip -d .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -26,9 +29,11 @@ jobs:
           gradle-version: 8.5
 
       - name: Build debug APK
+        working-directory: VOIXS-android
         run: gradle assembleDebug --stacktrace --no-daemon
 
       - name: Rename APK
+        working-directory: VOIXS-android
         run: |
           mkdir -p out
           cp app/build/outputs/apk/debug/*.apk out/VOIXS-0.1.2-alpha.apk
@@ -37,6 +42,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VOIXS-0.1.2-alpha
-          path: out/VOIXS-0.1.2-alpha.apk
+          path: VOIXS-android/out/VOIXS-0.1.2-alpha.apk
           retention-days: 30
           if-no-files-found: error
